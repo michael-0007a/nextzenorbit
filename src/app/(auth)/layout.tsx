@@ -52,7 +52,6 @@ export default function AuthLayout({
               <Link href="/#platform" className="transition-colors hover:text-foreground">AI Platform</Link>
               <Link href="/#analytics" className="transition-colors hover:text-foreground">Analytics</Link>
               <Link href="/#integrations" className="transition-colors hover:text-foreground">Integrations</Link>
-              <Link href="/#pricing" className="transition-colors hover:text-foreground">Pricing</Link>
             </div>
 
             <div className="flex items-center gap-3">
@@ -108,7 +107,6 @@ export default function AuthLayout({
               <Link href="/#features" className="transition-colors hover:text-foreground">Features</Link>
               <Link href="/#platform" className="transition-colors hover:text-foreground">AI Platform</Link>
               <Link href="/#analytics" className="transition-colors hover:text-foreground">Analytics</Link>
-              <Link href="/#pricing" className="transition-colors hover:text-foreground">Pricing</Link>
               <Link href="/#security" className="transition-colors hover:text-foreground">Security</Link>
             </div>
 

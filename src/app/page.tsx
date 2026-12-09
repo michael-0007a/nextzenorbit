@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Sparkles,
   Zap,
-  Shield,
   TrendingUp,
   BarChart3,
   Network,
@@ -17,7 +16,6 @@ import {
   Search,
   PenTool,
 } from "lucide-react";
-import { PricingSection } from "@/components/marketing/pricing-section";
 
 export default function HomePage() {
   const features = [
@@ -121,7 +119,6 @@ export default function HomePage() {
             <Link href="#platform" className="hover:text-foreground transition-colors">AI Platform</Link>
             <Link href="#analytics" className="hover:text-foreground transition-colors">Analytics</Link>
             <Link href="#integrations" className="hover:text-foreground transition-colors">Integrations</Link>
-            <Link href="#pricing" className="hover:text-foreground transition-colors">Pricing</Link>
           </div>
 
           <div className="flex items-center gap-3">
@@ -175,10 +172,10 @@ export default function HomePage() {
                     <ArrowRight className="h-5 w-5" />
                   </Link>
                   <Link
-                    href="#pricing"
+                    href="#platform"
                     className="inline-flex items-center justify-center gap-3 rounded-full border border-border bg-white/5 px-8 py-4 text-base font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-white"
                   >
-                    See plans
+                    How it works
                     <Play className="h-5 w-5 text-primary" />
                   </Link>
                 </div>
@@ -200,13 +197,14 @@ export default function HomePage() {
               </div>
 
               <div className="relative flex items-center justify-center">
+                <div className="pointer-events-none absolute inset-10 rounded-full bg-primary/30 blur-3xl" />
                 <Image
                   src="/hero-clean.png"
                   sizes="(max-width: 768px) calc(100vw - 48px), 520px"
                   alt="Job search illustration"
                   width={720}
                   height={900}
-                  className="h-auto w-full max-w-[520px] drop-shadow-none dark:drop-shadow-[0_35px_90px_rgba(0,0,0,0.5)]"
+                  className="relative h-auto w-full max-w-[520px] rounded-[32px] ring-1 ring-border shadow-[0_40px_90px_-20px_rgba(255,0,61,0.45)] dark:ring-white/10"
                   priority
                 />
               </div>
@@ -481,22 +479,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="pricing" className="relative py-24">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-4 py-2 text-xs uppercase tracking-[0.35em] text-text-secondary">
-                <Shield className="h-4 w-4 text-primary" />
-                Pricing
-              </div>
-              <h2 className="font-display mt-6 text-4xl font-semibold text-foreground">Plans for every career orbit</h2>
-              <p className="mt-4 text-lg text-text-secondary">
-                Choose the tier that matches your ambition. Upgrade anytime.
-              </p>
-            </div>
-
-            <p className="mt-4 text-text-secondary">Admission is selective. Apply with your profile and resume first. Only approved candidates can pay; all services unlock after payment confirmation.</p><PricingSection />
-          </div>
-        </section>
       </main>
 
       <footer className="border-t border-border bg-surface/80">
@@ -526,8 +508,7 @@ export default function HomePage() {
               <span className="font-semibold text-foreground">Product</span>
               <Link href="#features" className="hover:text-foreground transition-colors">Features</Link>
               <Link href="#platform" className="hover:text-foreground transition-colors">AI Platform</Link>
-              <Link href="#pricing" className="hover:text-foreground transition-colors">Pricing</Link>
-            </div>
+              </div>
             <div className="flex flex-col gap-3 text-sm text-text-secondary">
               <span className="font-semibold text-foreground">Legal & Policies</span>
               <Link href="/terms" className="hover:text-foreground transition-colors">Terms of Service</Link>
