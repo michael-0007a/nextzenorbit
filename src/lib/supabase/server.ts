@@ -9,21 +9,26 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies, headers } from "next/headers";
 import { sessionCookieOptions } from "@/lib/hosts";
+import { bearerToken } from "@/lib/supabase/bearer";
 import { cache } from "react";
 import type { Database } from "@/types/database";
 
 export async function createClient() {
   const cookieStore = await cookies();
-  const host = (await headers()).get("host");
+  const requestHeaders = await headers();
+  const host = requestHeaders.get("host");
+  // Native apps authenticate with a bearer token; it is used for getUser() and RLS queries alike.
+  const token = bearerToken(requestHeaders);
 
   return createServerClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       cookieOptions: sessionCookieOptions(host),
+      ...(token ? { global: { headers: { Authorization: `Bearer ${token}` } } } : {}),
       cookies: {
         getAll() {
-          return cookieStore.getAll();
+          return token ? [] : cookieStore.getAll();
         },
         setAll(cookiesToSet) {
           try {
