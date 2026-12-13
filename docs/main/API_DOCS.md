@@ -2,7 +2,7 @@
 
 Last reviewed from code: 2026-10-26, branch `main` (beta merged).
 
-All routes live under `src/app/api/**/route.ts`. Authentication is the Supabase session cookie. The extension sends it with `credentials: "include"`.
+All routes live under `src/app/api/**/route.ts`. Authentication is the Supabase session cookie (web; the extension sends it with `credentials: "include"`) or `Authorization: Bearer <access_token>` (native apps; when present, cookies are ignored). See [ANDROID_API.md](ANDROID_API.md).
 
 ## Gate applied before every route
 
@@ -32,6 +32,7 @@ Most routes use the helpers in `src/types/api.ts`:
 | Route | Methods | Notes |
 | --- | --- | --- |
 | `/api/auth/callback` | GET | OAuth code exchange. Creates `users` and `profiles` rows, then redirects to `/onboarding` or the app |
+| `/api/auth/bootstrap` | POST | Native apps, after every sign-in: creates `users`/`profiles` rows for a first Google sign-in (same helper as the callback, `src/lib/auth/provision.ts`) and returns `{ application, service, role, subscription }`. Not gated. 30 per 15 minutes |
 | `/api/onboarding` | POST | Submit the signup application (`submit_signup_application`). 5 per user per 15 minutes |
 | `/api/onboarding/upload` | POST | Signed upload ticket for the signup resume (`signup-resumes`, up to 10 MB) |
 | `/api/profile` | GET, PATCH | Profile and job preferences (Zod-validated) |

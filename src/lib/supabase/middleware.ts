@@ -8,6 +8,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { sessionCookieOptions } from "@/lib/hosts";
+import { bearerToken } from "@/lib/supabase/bearer";
 
 export async function updateSession(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
@@ -21,6 +22,8 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
+  // A native app's bearer token replaces the cookie session entirely (no refresh, no Set-Cookie).
+  const token = bearerToken(request.headers);
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -28,7 +31,7 @@ export async function updateSession(request: NextRequest) {
       cookieOptions: sessionCookieOptions(request.nextUrl.host),
       cookies: {
         getAll() {
-          return request.cookies.getAll();
+          return token ? [] : request.cookies.getAll();
         },
         setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value }) =>
@@ -51,7 +54,8 @@ export async function updateSession(request: NextRequest) {
   // getClaims verifies the JWT locally once Supabase asymmetric JWT signing keys are on (no network trip);
   // until then it falls back to the same Auth server check as getUser. Pages still call getUser, so a
   // revoked session is caught there.
-  const { data } = await supabase.auth.getClaims();
+  // getClaims throws (instead of returning an error) for an expired bearer token: treat it as signed out (401).
+  const { data } = await supabase.auth.getClaims(token ?? undefined).catch(() => ({ data: null }));
   const claims = data?.claims;
   const user = claims?.sub ? { id: claims.sub, email: typeof claims.email === "string" ? claims.email : undefined } : null;
 

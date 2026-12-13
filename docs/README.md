@@ -25,6 +25,7 @@ Reference:
 | --- | --- |
 | [ARCHITECTURE.md](main/ARCHITECTURE.md) | System design, the request gate, data flow, key decisions |
 | [API_DOCS.md](main/API_DOCS.md) | Every API route, its guard and its error format |
+| [ANDROID_API.md](main/ANDROID_API.md) | Mobile integration: auth/session from Android, account flow, every endpoint with request/response, limits, PayU in a WebView, known gaps |
 | [DATABASE_SCHEMA.md](main/DATABASE_SCHEMA.md) | Tables, RPCs, storage buckets, migration history |
 | [SECURITY.md](main/SECURITY.md) | Auth, roles, RLS vs service role, rate limits, payment security |
 | [PAYMENTS.md](main/PAYMENTS.md) | Plans, PayU checkout, activation and reconciliation |
