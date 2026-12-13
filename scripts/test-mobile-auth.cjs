@@ -55,6 +55,21 @@ test('session middleware treats an expired bearer token (getClaims throws) as si
   assert.equal((await updateSession(request)).user, null);
 });
 
+test('proxy: an unverified bearer token is 401 on every API route (even ungated catalog routes); web pages are unaffected', async () => {
+  const { NextRequest, NextResponse } = require('next/server');
+  const proxy = loadSource('src/middleware.ts', {
+    '@/lib/supabase/middleware': { updateSession: async () => ({ user: null, supabaseResponse: NextResponse.next() }) },
+  }).default;
+  const bearer = { headers: { authorization: `Bearer ${JWT}` } };
+  for (const path of ['/api/careers', '/api/profile', '/api/auth/bootstrap']) {
+    const response = await proxy(new NextRequest('https://example.com' + path, bearer));
+    assert.equal(response.status, 401);
+    assert.equal((await response.json()).error.code, 'UNAUTHORIZED');
+  }
+  assert.equal((await proxy(new NextRequest('https://example.com/api/careers'))).status, 200);
+  assert.equal((await proxy(new NextRequest('https://example.com/login', bearer))).status, 200);
+});
+
 function fakeAdmin({ existing = false, userInsertError = null } = {}) {
   const inserts = [];
   const from = table => {

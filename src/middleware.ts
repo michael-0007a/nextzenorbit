@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
+import { bearerToken } from "@/lib/supabase/bearer";
 import { createServerClient } from "@supabase/ssr";
 import { accountAccessFor, type AccountAccess } from "@/lib/account-access";
 import { ACCESS_HEADER, signAccess } from "@/lib/access-envelope";
@@ -17,6 +18,10 @@ export default async function proxy(request: NextRequest) {
   // 1. Refresh session
   const { user, supabaseResponse } = await updateSession(request);
   const path = rewrite ?? request.nextUrl.pathname;
+  // A bearer token that fails verification (expired, forged) is 401 on every API route, so the app refreshes it.
+  if (!user && path.startsWith("/api/") && bearerToken(request.headers)) {
+    return NextResponse.json({ success: false, error: { code: "UNAUTHORIZED", message: "Please sign in." } }, { status: 401 });
+  }
   // Only the marketing host hands "/" traffic to the app host; previews/localhost stay on their own origin.
   const toApp = (target: string) => new URL(kind === "site" ? appHref(target) : target, request.url);
   if (path === "/") {
