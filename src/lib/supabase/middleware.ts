@@ -54,7 +54,8 @@ export async function updateSession(request: NextRequest) {
   // getClaims verifies the JWT locally once Supabase asymmetric JWT signing keys are on (no network trip);
   // until then it falls back to the same Auth server check as getUser. Pages still call getUser, so a
   // revoked session is caught there.
-  const { data } = await supabase.auth.getClaims(token ?? undefined);
+  // getClaims throws (instead of returning an error) for an expired bearer token: treat it as signed out (401).
+  const { data } = await supabase.auth.getClaims(token ?? undefined).catch(() => ({ data: null }));
   const claims = data?.claims;
   const user = claims?.sub ? { id: claims.sub, email: typeof claims.email === "string" ? claims.email : undefined } : null;
 

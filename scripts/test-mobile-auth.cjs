@@ -47,6 +47,14 @@ test('session middleware verifies the bearer token and skips cookies', async () 
   assert.deepEqual(user, { id: 'u1', email: 'a@b.co' });
 });
 
+test('session middleware treats an expired bearer token (getClaims throws) as signed out', async () => {
+  const { updateSession } = loadSource('src/lib/supabase/middleware.ts', {
+    '@supabase/ssr': { createServerClient: () => ({ auth: { getClaims: async () => { throw new Error('JWT has expired'); } } }) },
+  });
+  const request = new (require('next/server').NextRequest)('https://app.example.com/api/profile', { headers: { authorization: `Bearer ${JWT}` } });
+  assert.equal((await updateSession(request)).user, null);
+});
+
 function fakeAdmin({ existing = false, userInsertError = null } = {}) {
   const inserts = [];
   const from = table => {
