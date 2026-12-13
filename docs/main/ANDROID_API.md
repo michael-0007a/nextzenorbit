@@ -26,7 +26,7 @@ Last checked against the code: 2026-12-13 (`beta` at `d2e1792`; the API code is 
 
 ## 2. Connecting: authentication
 
-> **Requires the backend release that adds mobile auth** (`Authorization: Bearer` support and `POST /api/auth/bootstrap`, added 2026-12-13). Until that is deployed to production, these calls return 401 or 404 there. Check with the smoke test in 2.3.
+> **Live in production since 2026-12-13** (merge `76afe1c`): `Authorization: Bearer` support and `POST /api/auth/bootstrap`. The smoke test in 2.3 confirms it.
 
 ### 2.1 How the server identifies a user
 
@@ -105,7 +105,6 @@ Smoke test (`<token>` is an access token from a signed-in test account):
 curl -i -X POST https://app.nextzenorbit.com/api/auth/bootstrap -H "Authorization: Bearer <token>"
 # 200 {"success":true,"data":{"application":"draft|pending|approved|rejected","service":false,...}}
 # 401  bad or expired token
-# 404  this backend release isn't deployed yet
 
 curl -i https://app.nextzenorbit.com/api/profile -H "Authorization: Bearer <token>"
 # 200 approved and paid · 402 PAYMENT_REQUIRED · 403 APPROVAL_REQUIRED · 401 bad token
