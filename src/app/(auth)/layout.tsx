@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { configuredHosts } from "@/lib/hosts";
 import { cn } from "@/lib/utils";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 /**
@@ -81,40 +83,7 @@ export default function AuthLayout({
           </div>
         </main>
 
-        <footer className="border-t border-border bg-surface/45 backdrop-blur-[28px]">
-          <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-12 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-col gap-1.5">
-              <Link href="/" className="flex items-center">
-                <Image
-                  src="/Nextzen%20Orbit.png"
-                  alt="NEXTZEN ORBIT"
-                  width={190}
-                  height={32}
-                  className="h-7 md:h-8 w-auto block dark:hidden"
-                />
-                <Image
-                  src="/Nextzen%20Orbit%20dark.png"
-                  alt="NEXTZEN ORBIT"
-                  width={190}
-                  height={32}
-                  className="h-7 md:h-8 w-auto hidden dark:block"
-                />
-              </Link>
-              <p className="text-xs text-text-secondary">Build Beyond Limits.</p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-6 text-sm text-text-secondary">
-              <Link href="/#features" className="transition-colors hover:text-foreground">Features</Link>
-              <Link href="/#platform" className="transition-colors hover:text-foreground">AI Platform</Link>
-              <Link href="/#analytics" className="transition-colors hover:text-foreground">Analytics</Link>
-              <Link href="/#security" className="transition-colors hover:text-foreground">Security</Link>
-            </div>
-
-            <p className="text-xs text-text-secondary">
-              ©️{new Date().getFullYear()} NEXTZEN Orbit powered by Next Zen AI Strategix. All rights reserved.
-            </p>
-          </div>
-        </footer>
+        <SiteFooter siteUrl={configuredHosts() ? process.env.NEXT_PUBLIC_SITE_URL : undefined} />
       </div>
     </div>
   );

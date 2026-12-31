@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import {
   ArrowRight,
@@ -142,9 +143,7 @@ export default function HomePage() {
 
       <main>
         <section className="relative overflow-hidden pb-24 pt-4 sm:pt-6">
-          <div className="absolute inset-0 hidden bg-space opacity-70 dark:block" />
           <div className="pointer-events-none absolute -left-28 top-12 hidden h-80 w-80 rounded-full bg-primary/20 blur-3xl dark:block" />
-          <div className="pointer-events-none absolute -right-24 top-16 hidden h-96 w-96 rounded-full bg-secondary/20 blur-3xl dark:block" />
 
           <div className="relative z-10 mx-auto max-w-7xl px-6">
             <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr]">
@@ -196,18 +195,25 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="relative flex items-center justify-center">
-                <div className="pointer-events-none absolute inset-10 rounded-full bg-primary/30 blur-3xl" />
-                <Image
-                  src="/hero-clean.png"
-                  sizes="(max-width: 768px) calc(100vw - 48px), 520px"
-                  alt="Job search illustration"
-                  width={720}
-                  height={900}
-                  className="relative h-auto w-full max-w-[520px] rounded-[32px] ring-1 ring-border shadow-[0_40px_90px_-20px_rgba(255,0,61,0.45)] dark:ring-white/10"
-                  priority
-                />
-              </div>
+              {/* The PNG's empty background still has about 2.4% opacity. */}
+              <svg aria-hidden="true" className="absolute size-0">
+                <defs>
+                  <filter id="hero-transparency" colorInterpolationFilters="sRGB">
+                    <feComponentTransfer>
+                      <feFuncA type="linear" slope="1.025" intercept="-0.025" />
+                    </feComponentTransfer>
+                  </filter>
+                </defs>
+              </svg>
+              <Image
+                src="/hero-clean.png"
+                sizes="(max-width: 568px) calc(100vw - 48px), 520px"
+                alt="Job search illustration"
+                width={720}
+                height={900}
+                className="mx-auto h-auto w-full min-w-0 max-w-[520px] [filter:url(#hero-transparency)]"
+                priority
+              />
             </div>
           </div>
         </section>
@@ -481,48 +487,7 @@ export default function HomePage() {
 
       </main>
 
-      <footer className="border-t border-border bg-surface/80">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-12 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-col gap-1.5">
-            <Link href="/" className="flex items-center">
-              <Image
-                src="/Nextzen%20Orbit.png"
-                alt="NEXTZEN ORBIT"
-                width={190}
-                height={32}
-                className="h-7 md:h-8 w-auto block dark:hidden"
-              />
-              <Image
-                src="/Nextzen%20Orbit%20dark.png"
-                alt="NEXTZEN ORBIT"
-                width={190}
-                height={32}
-                className="h-7 md:h-8 w-auto hidden dark:block"
-              />
-            </Link>
-            <p className="text-xs text-text-secondary">Build Beyond Limits.</p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-6 md:gap-12">
-            <div className="flex flex-col gap-3 text-sm text-text-secondary">
-              <span className="font-semibold text-foreground">Product</span>
-              <Link href="#features" className="hover:text-foreground transition-colors">Features</Link>
-              <Link href="#platform" className="hover:text-foreground transition-colors">AI Platform</Link>
-              </div>
-            <div className="flex flex-col gap-3 text-sm text-text-secondary">
-              <span className="font-semibold text-foreground">Legal & Policies</span>
-              <Link href="/terms" className="hover:text-foreground transition-colors">Terms of Service</Link>
-              <Link href="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</Link>
-              <Link href="/refund" className="hover:text-foreground transition-colors">Refund Policy</Link>
-              <Link href="/compliance" className="hover:text-foreground transition-colors">Compliance</Link>
-            </div>
-          </div>
-
-          <p className="text-xs text-text-secondary">
-            ©️{new Date().getFullYear()} NEXTZEN Orbit powered by Next Zen AI Strategix. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
